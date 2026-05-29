@@ -267,8 +267,8 @@ static SYS_FORCE_INLINE v4sf
 vm_splats(float a, float b, float c, float d)
 {
     return vm_shuffle<0,2,0,2>(
-	    vm_shuffle<0>(V4SF(simde_mm_set_ss(a)), V4SF(simde_mm_set_ss(b))),
-	    vm_shuffle<0>(V4SF(simde_mm_set_ss(c)), V4SF(simde_mm_set_ss(d))));
+	    vm_shuffle<0>(v4sf(simde_mm_set_ss(a)), v4sf(simde_mm_set_ss(b))),
+	    vm_shuffle<0>(v4sf(simde_mm_set_ss(c)), v4sf(simde_mm_set_ss(d))));
 }
 
 static SYS_FORCE_INLINE v4si
