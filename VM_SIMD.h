@@ -229,13 +229,13 @@ public:
     SYS_FORCE_INLINE v4uf recip() const { return v4uf(VM_INVERT(vector)); }
 
     /// This is a lie, it is a signed int.
-    SYS_FORCE_INLINE v4uu toUnsignedInt() const { return VM_INT(vector); }
-    SYS_FORCE_INLINE v4uu toSignedInt() const { return VM_INT(vector); }
+    SYS_FORCE_INLINE v4uu toUnsignedInt() const { return v4uu(VM_INT(vector)); }
+    SYS_FORCE_INLINE v4uu toSignedInt() const { return v4uu(VM_INT(vector)); }
 
     v4uu floor() const
     {
         VM_P_FLOOR();
-        v4uu result = VM_FLOOR(vector);
+        v4uu result(VM_FLOOR(vector));
         VM_E_FLOOR();
         return result;
     }
